@@ -1,0 +1,44 @@
+{
+  "name": "@zacaw99/deck-viewer",
+  "version": "0.1.0",
+  "description": "Minimal Deck Viewer component for React",
+  "keywords": ["deck", "slides", "viewer", "react"],
+  "license": "MIT",
+  "author": "Your Name",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zacaw99/deck-viewer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zacaw99/deck-viewer/issues"
+  },
+  "homepage": "https://github.com/zacaw99/deck-viewer#readme",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "sideEffects": false,
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "tsup": "^8.0.1",
+    "typescript": "^5.6.3"
+  },
+  "scripts": {
+    "build": "tsup src/index.tsx --format esm,cjs --dts --minify --sourcemap",
+    "dev": "tsup src/index.tsx --format esm,cjs --dts --watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  }
+}
